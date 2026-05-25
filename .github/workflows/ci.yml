@@ -1,0 +1,78 @@
+name: CI — AeroGet
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  flutter-test:
+    name: Flutter Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.22.0'
+          channel: 'stable'
+      - name: Get dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Run tests
+        run: flutter test --coverage
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+
+  rust-test:
+    name: Rust Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - name: Clippy
+        run: cd rust && cargo clippy -- -D warnings
+      - name: Format check
+        run: cd rust && cargo fmt -- --check
+      - name: Security audit
+        run: cd rust && cargo audit
+      - name: Tests
+        run: cd rust && cargo test --release
+
+  build:
+    name: Build — ${{ matrix.os }}
+    needs: [flutter-test, rust-test]
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: windows
+          - os: ubuntu-latest
+            artifact: linux
+          - os: macos-latest
+            artifact: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.22.0'
+          channel: 'stable'
+      - uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+      - name: Enable Flutter Desktop
+        run: flutter config --enable-${{ matrix.artifact }}-desktop
+      - name: Get dependencies
+        run: flutter pub get
+      - name: Build desktop
+        run: flutter build ${{ matrix.artifact }} --release
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeroget-${{ matrix.artifact }}
+          path: build/${{ matrix.artifact }}/

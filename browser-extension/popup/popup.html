@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AqeelDM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:320px;min-height:400px;background:#0A0F1E;color:#E2E8F0;font-family:-apple-system,'Inter',system-ui,sans-serif;font-size:13px}
+.header{background:linear-gradient(135deg,#2563EB,#7C3AED);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;background:rgba(255,255,255,0.2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.header h1{font-size:15px;font-weight:700;color:white}
+.header p{font-size:11px;color:rgba(255,255,255,0.7)}
+.status-bar{padding:8px 14px;background:#111827;border-bottom:1px solid #1E2D42;display:flex;align-items:center;gap:6px;font-size:11px;color:#94A3B8}
+.dot{width:7px;height:7px;border-radius:50%;background:#4B5563}
+.dot.on{background:#10B981}
+.section{padding:12px 14px;border-bottom:1px solid #1E2D42}
+.sec-title{font-size:10px;font-weight:600;letter-spacing:.8px;color:#64748B;margin-bottom:8px;text-transform:uppercase}
+.url-input{width:100%;background:#111827;border:1px solid #1E2D42;border-radius:7px;padding:8px 10px;color:#E2E8F0;font-size:12px;outline:none;font-family:inherit}
+.url-input:focus{border-color:#2563EB}
+.url-input::placeholder{color:#374151}
+.btn{width:100%;margin-top:8px;padding:8px;border:none;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;background:linear-gradient(135deg,#2563EB,#7C3AED);color:white;transition:opacity .15s}
+.btn:hover{opacity:.9}
+.video-list{list-style:none}
+.video-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1E2D42}
+.video-item:last-child{border-bottom:none}
+.v-icon{font-size:16px;flex-shrink:0}
+.v-url{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#94A3B8;font-size:11px}
+.v-btn{background:#1E3A5F;border:none;border-radius:5px;color:#60A5FA;padding:3px 8px;cursor:pointer;font-size:11px;font-weight:600;flex-shrink:0}
+.v-btn:hover{background:#2563EB;color:white}
+.empty{text-align:center;padding:20px;color:#4B5563}
+.footer{padding:10px 14px;display:flex;align-items:center;gap:6px}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:#94A3B8;flex:1}
+.toggle input{display:none}
+.track{width:32px;height:18px;background:#374151;border-radius:9px;position:relative;transition:background .15s}
+.toggle input:checked+.track{background:#2563EB}
+.thumb{position:absolute;top:2px;left:2px;width:14px;height:14px;background:white;border-radius:50%;transition:left .15s}
+.toggle input:checked+.track>.thumb{left:16px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">&#9889;</div>
+  <div><h1>AqeelDM</h1><p>Professional Download Manager</p></div>
+</div>
+<div class="status-bar">
+  <div class="dot" id="dot"></div>
+  <span id="status">Connecting...</span>
+</div>
+<div class="section">
+  <div class="sec-title">Quick Download</div>
+  <input type="url" class="url-input" id="urlInput" placeholder="Paste URL here..." />
+  <button class="btn" id="addBtn">&#9889; Download with AqeelDM</button>
+</div>
+<div class="section">
+  <div class="sec-title">&#127909; Videos Detected (<span id="cnt">0</span>)</div>
+  <ul class="video-list" id="videoList"><li class="empty">No videos detected on this page</li></ul>
+</div>
+<div class="footer">
+  <label class="toggle">
+    <input type="checkbox" id="captureEnabled" checked />
+    <div class="track"><div class="thumb"></div></div>
+    Auto-capture downloads
+  </label>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

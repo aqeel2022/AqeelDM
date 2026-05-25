@@ -1,0 +1,4 @@
+# AeroGet Flutter Rust Bridge Configuration (v2)
+rust_input: crate::api
+rust_root: rust
+dart_output: lib/src/rust
